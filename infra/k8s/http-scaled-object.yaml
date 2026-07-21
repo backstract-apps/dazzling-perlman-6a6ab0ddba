@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: dazzling-perlman-6a6ab0ddba-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-3164b1-coll-f0c2be35c5e74c0e8c865ed641e1b3a2/ # e.g. /infallible-naveen-... dazzling-perlman-6a6ab0ddba/
+  scaleTargetRef:
+    name: dazzling-perlman-6a6ab0ddba-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: dazzling-perlman-6a6ab0ddba-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
